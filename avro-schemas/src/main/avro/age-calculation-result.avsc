@@ -1,0 +1,19 @@
+{
+  "namespace": "com.example.avro",
+  "type": "record",
+  "name": "AgeCalculationResult",
+  "fields": [
+    {
+      "name": "personId",
+      "type": "string"
+    },
+    {
+      "name": "age",
+      "type": "int"
+    },
+    {
+      "name": "status",
+      "type": "string"
+    }
+  ]
+}

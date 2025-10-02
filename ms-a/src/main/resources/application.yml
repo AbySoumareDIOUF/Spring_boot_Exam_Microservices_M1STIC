@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: ms-a
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/msa_db?createDatabaseIfNotExist=true
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  kafka:
+    bootstrap-servers: localhost:19092,localhost:29092,localhost:39092
+    properties:
+      schema.registry.url: http://localhost:8081
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+      group-id: ms-a-group
+      auto-offset-reset: earliest
+      properties:
+        specific.avro.reader: true
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+      properties:
+        schema.registry.url: http://localhost:8081
+
+server:
+  port: 8082
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+topics:
+  person-created: person-created-topic
+  age-calculation-result: age-calculation-result-topic
+
+# Logging pour déboguer
+logging:
+  level:
+    org.springframework.kafka: DEBUG
+    com.example.msa: DEBUG
